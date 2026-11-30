@@ -17,7 +17,7 @@ All four datasets come from the same Stacks catalog (section 5) and are filtered
 
 | Dataset | Samples | N samples | SNPs | Mean missing data ± SD (%) | Used for |
 |---|---|---|---|---|---|
-| `set1.snps.vcf` | All *T. episcopus*, *T. sayaca* and hybrids | 79 | 3,238 | 5.26 ± 2.83 | PCA, PopCluster, TriangulaR (*episcopus* × *sayaca*) |
+| `set1.snps.vcf` | *T. episcopus* and *T. sayaca* | 79 | 3,238 | 5.26 ± 2.83 | PCA, PopCluster, TriangulaR (*episcopus* × *sayaca*) |
 | `set2.snps.vcf` | *T. episcopus* only (≥0.95 *T. episcopus* ancestry in the set1 PopCluster run, K = 2) | 48 | 3,152 | 5.53 ± 2.88 | PopCluster, TriangulaR (*cana* × *episcopus*) |
 | `set3.snps.vcf` | All *Thraupis* species (2 individuals per species, except *T. abbas* ×1 and *T. episcopus* ×3) + outgroup *Tangara chilensis* | 15 | 5,664 | 8.56 ± 4.40 | SNAPP |
 | `set4.snps.vcf` | *T. sayaca* and cis-Andean *T. episcopus*; populations are numbered sampling points along the transect | 57 | 3,450 | 6.66 ± 2.49 | HZAR |

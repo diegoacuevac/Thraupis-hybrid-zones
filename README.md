@@ -18,6 +18,7 @@ Folders are numbered in the order the analyses were run.
 04_TriangulaR/        TriangulaR_set1_set2.R
 05_Phylogeny_SNAPP/   vcf2nexus_set3.sh        VCF -> NEXUS
                       SNAPP_set3.xml           BEAST 2 / SNAPP input
+                      densiTree_set3.R         DensiTree plot of the SNAPP posterior (R)
 06_HZAR/              (to be added)
 popmaps/              population maps used by Stacks and the R scripts
 ```
@@ -30,7 +31,7 @@ popmaps/              population maps used by Stacks and the R scripts
 | 2. PCA | [`02_PCA/PCA_set1.R`](02_PCA/PCA_set1.R) | set1 |
 | 3. PopCluster (ancestry): cluster steps, then plots in R. K = 1–5 with 10 replicate runs per K; only the best run per K is plotted | [`03_PopCluster/PopCluster_steps.md`](03_PopCluster/PopCluster_steps.md), [`03_PopCluster/PopCluster_plots.R`](03_PopCluster/PopCluster_plots.R) | set1, set2 |
 | 4. TriangulaR (hybrid index vs. interclass heterozygosity) | [`04_TriangulaR/TriangulaR_set1_set2.R`](04_TriangulaR/TriangulaR_set1_set2.R) | set1, set2 |
-| 5. Phylogeny (SNAPP species tree) | [`05_Phylogeny_SNAPP/vcf2nexus_set3.sh`](05_Phylogeny_SNAPP/vcf2nexus_set3.sh), [`05_Phylogeny_SNAPP/SNAPP_set3.xml`](05_Phylogeny_SNAPP/SNAPP_set3.xml) | set3 |
+| 5. Phylogeny (SNAPP species tree) | [`05_Phylogeny_SNAPP/vcf2nexus_set3.sh`](05_Phylogeny_SNAPP/vcf2nexus_set3.sh), [`05_Phylogeny_SNAPP/SNAPP_set3.xml`](05_Phylogeny_SNAPP/SNAPP_set3.xml), [`05_Phylogeny_SNAPP/densiTree_set3.R`](05_Phylogeny_SNAPP/densiTree_set3.R) | set3 |
 | 6. HZAR clines | *to be added* | set4 |
 
 ## SNP datasets
@@ -39,7 +40,7 @@ All datasets come from the same Stacks 2.68 catalog and were filtered with `popu
 
 | VCF | Samples | N samples | SNPs | Mean missing data ± SD (%) |
 |---|---|---|---|---|
-| `set1.snps.vcf` | All *T. episcopus*, *T. sayaca* and hybrids | 79 | 3,238 | 5.26 ± 2.83 |
+| `set1.snps.vcf` | *T. episcopus* and *T. sayaca* | 79 | 3,238 | 5.26 ± 2.83 |
 | `set2.snps.vcf` | *T. episcopus* only (≥0.95 *T. episcopus* ancestry in the set1 PopCluster run, K = 2) | 48 | 3,152 | 5.53 ± 2.88 |
 | `set3.snps.vcf` | All *Thraupis* species (2 individuals per species, except *T. abbas* ×1 and *T. episcopus* ×3) + outgroup *Tangara chilensis* | 15 | 5,664 | 8.56 ± 4.40 |
 | `set4.snps.vcf` | *T. sayaca* and cis-Andean *T. episcopus*; populations are numbered sampling points along the transect | 57 | 3,450 | 6.66 ± 2.49 |
@@ -54,7 +55,7 @@ Tab-separated files mapping each sample to a population, used by Stacks `populat
 
 | File | Used by | Description |
 |---|---|---|
-| `popmap_set1.txt` | Stacks, set1 | All *T. episcopus*, *T. sayaca* and hybrids |
+| `popmap_set1.txt` | Stacks, set1 | *T. episcopus* and *T. sayaca* |
 | `popmap_set2.txt` | Stacks, set2 | All *Thraupis* with ≥0.95 *T. episcopus* ancestry in the first PopCluster run (set1) |
 | `popmap_set3.txt` | Stacks, set3 | All *Thraupis* species (2 individuals per species, except *T. abbas* ×1 and *T. episcopus* ×3) + outgroup *Tangara chilensis*; one population per species |
 | `popmap_set4.txt` | Stacks, set4 | *T. sayaca* and cis-Andean *T. episcopus*; numbers are the population (sampling point) along the transect |
@@ -74,7 +75,7 @@ Samples are named `species_catalognumber_region.sorted` (e.g. `episcopus_LSUMZ29
 
 ## Software
 
-Stacks 2.68, BWA, SAMtools 1.9, BCFtools 1.24, VCFtools 0.1.16, PLINK 2, PopCluster (Linux, 15/07/2025 release), vcf2phylip, BEAST 2 + SNAPP, R (vcfR, adegenet, ggplot2, tidyr, triangulaR, ggrepel).
+Stacks 2.68, BWA, SAMtools 1.9, BCFtools 1.24, VCFtools 0.1.16, PLINK 2, PopCluster (Linux, 15/07/2025 release), vcf2phylip, BEAST 2 + SNAPP, R (vcfR, adegenet, ggplot2, tidyr, triangulaR, ggrepel, ape).
 
 ## License
 

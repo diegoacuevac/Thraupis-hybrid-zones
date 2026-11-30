@@ -13,3 +13,6 @@
 *.fq.gz
 *.fastq.gz
 *.png
+*.tif
+*.trees
+*.log
