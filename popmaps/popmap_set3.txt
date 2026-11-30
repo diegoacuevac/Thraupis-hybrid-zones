@@ -1,0 +1,15 @@
+abbas_UWBM70095_na.sorted	abbas
+chilensis_MZUSP94299_na.sorted	chilensis
+cyanoptera_MZUSP92226_na.sorted	cyanoptera
+cyanoptera_PUCRS5577_na_b.sorted	cyanoptera
+episcopus_ICN39336_llanos.sorted	episcopus
+episcopus_LSUMZ29040_centroamerica.sorted	episcopus
+episcopus_LSUMZ67065_pacifico.sorted	episcopus
+glaucocolpa_IAvH17041_na.sorted	glaucocolpa
+glaucocolpa_IAvH17042_na.sorted	glaucocolpa
+ornata_MZUSP101542_na.sorted	ornata
+ornata_MZUSP91644_na.sorted	ornata
+palmarum_MZUSP81818_na.sorted	palmarum
+palmarum_MZUSP91049_na.sorted	palmarum
+sayaca_KU90310_chaco.sorted	sayaca
+sayaca_MZUSP101783_cerrado.sorted	sayaca

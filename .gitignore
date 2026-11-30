@@ -1,0 +1,15 @@
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+
+# Large data and outputs are not tracked
+*.vcf
+*.vcf.gz
+*.ped
+*.map
+*.bam
+*.sam
+*.fq.gz
+*.fastq.gz
+*.png
