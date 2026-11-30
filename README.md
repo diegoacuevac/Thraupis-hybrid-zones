@@ -2,7 +2,7 @@
 
 Code used to process ddRADseq data and analyse two hybrid zones in *Thraupis* tanagers:
 
-1. ***T. episcopus* × *T. sayaca*** (cis-Andean)
+1. ***T. episcopus* × *T. sayaca***
 2. **Within *T. episcopus***: subspecies *episcopus* (cis-Andean) × *cana* (trans-Andean)
 
 ## Repository structure
@@ -28,7 +28,7 @@ popmaps/              population maps used by Stacks and the R scripts
 |---|---|---|
 | 1. Demultiplexing, alignment to the *Diglossa brunneiventris* genome, Stacks SNP calling, SNP filtering | [`01_SNP_calling/ddRADseq_processing.md`](01_SNP_calling/ddRADseq_processing.md) | produces set1–set4 |
 | 2. PCA | [`02_PCA/PCA_set1.R`](02_PCA/PCA_set1.R) | set1 |
-| 3. PopCluster (ancestry): cluster steps, then plots in R; one run per dataset | [`03_PopCluster/PopCluster_steps.md`](03_PopCluster/PopCluster_steps.md), [`03_PopCluster/PopCluster_plots.R`](03_PopCluster/PopCluster_plots.R) | set1, set2 |
+| 3. PopCluster (ancestry): cluster steps, then plots in R. K = 1–5 with 10 replicate runs per K; only the best run per K is plotted | [`03_PopCluster/PopCluster_steps.md`](03_PopCluster/PopCluster_steps.md), [`03_PopCluster/PopCluster_plots.R`](03_PopCluster/PopCluster_plots.R) | set1, set2 |
 | 4. TriangulaR (hybrid index vs. interclass heterozygosity) | [`04_TriangulaR/TriangulaR_set1_set2.R`](04_TriangulaR/TriangulaR_set1_set2.R) | set1, set2 |
 | 5. Phylogeny (SNAPP species tree) | [`05_Phylogeny_SNAPP/vcf2nexus_set3.sh`](05_Phylogeny_SNAPP/vcf2nexus_set3.sh), [`05_Phylogeny_SNAPP/SNAPP_set3.xml`](05_Phylogeny_SNAPP/SNAPP_set3.xml) | set3 |
 | 6. HZAR clines | *to be added* | set4 |
@@ -37,12 +37,14 @@ popmaps/              population maps used by Stacks and the R scripts
 
 All datasets come from the same Stacks 2.68 catalog and were filtered with `populations` (one SNP per locus). The output `populations.snps.vcf` was renamed `setN.snps.vcf`.
 
-| VCF | Samples | Individuals | SNPs |
-|---|---|---|---|
-| `set1.snps.vcf` | *T. episcopus* + *T. sayaca* (incl. putative hybrids) | 79 | 3,238 |
-| `set2.snps.vcf` | *T. episcopus* only (≥0.95 *episcopus* ancestry in set1 PopCluster, K = 2) | 48 | 3,152 |
-| `set3.snps.vcf` | All *Thraupis* species (~2 individuals each) + *Tangara chilensis* (outgroup) | 15 | 5,664 |
-| `set4.snps.vcf` | cis-Andean *T. episcopus* + *T. sayaca*, grouped by sampling locality | 57 | 3,450 |
+| VCF | Samples | N samples | SNPs | Mean missing data ± SD (%) |
+|---|---|---|---|---|
+| `set1.snps.vcf` | All *T. episcopus*, *T. sayaca* and hybrids | 79 | 3,238 | 5.26 ± 2.83 |
+| `set2.snps.vcf` | *T. episcopus* only (≥0.95 *T. episcopus* ancestry in the set1 PopCluster run, K = 2) | 48 | 3,152 | 5.53 ± 2.88 |
+| `set3.snps.vcf` | All *Thraupis* species (2 individuals per species, except *T. abbas* ×1 and *T. episcopus* ×3) + outgroup *Tangara chilensis* | 15 | 5,664 | 8.56 ± 4.40 |
+| `set4.snps.vcf` | *T. sayaca* and cis-Andean *T. episcopus*; populations are numbered sampling points along the transect | 57 | 3,450 | 6.66 ± 2.49 |
+
+Missing data: mean and sample SD of the per-individual fraction of missing genotypes (`vcftools --missing-indv`).
 
 Filter settings for each dataset are in `01_SNP_calling/ddRADseq_processing.md`, section 6.
 
@@ -50,12 +52,12 @@ Filter settings for each dataset are in `01_SNP_calling/ddRADseq_processing.md`,
 
 Tab-separated files mapping each sample to a population, used by Stacks `populations` and the R scripts.
 
-| File | Used by | Populations (column 2) |
+| File | Used by | Description |
 |---|---|---|
-| `popmap_set1.txt` | Stacks, set1 | episcopus, hybrid, sayaca |
-| `popmap_set2.txt` | Stacks, set2 | cana, coelestis, episcopus, quaesita |
-| `popmap_set3.txt` | Stacks, set3 | one population per species (abbas, chilensis, cyanoptera, episcopus, glaucocolpa, ornata, palmarum, sayaca) |
-| `popmap_set4.txt` | Stacks, set4 | numeric sampling-locality codes |
+| `popmap_set1.txt` | Stacks, set1 | All *T. episcopus*, *T. sayaca* and hybrids |
+| `popmap_set2.txt` | Stacks, set2 | All *Thraupis* with ≥0.95 *T. episcopus* ancestry in the first PopCluster run (set1) |
+| `popmap_set3.txt` | Stacks, set3 | All *Thraupis* species (2 individuals per species, except *T. abbas* ×1 and *T. episcopus* ×3) + outgroup *Tangara chilensis*; one population per species |
+| `popmap_set4.txt` | Stacks, set4 | *T. sayaca* and cis-Andean *T. episcopus*; numbers are the population (sampling point) along the transect |
 | `popmap_set1_PCA.txt` | PCA (set1) | cana, episcopus, hybrid, Mixed, quaesita, sayaca |
 | `popmap_set1_TriangulaR.txt` | TriangulaR (set1, 64 cis-Andean ind.; short names) | episcopus, hybrid, sayaca |
 | `popmap_set2_TriangulaR.txt` | TriangulaR (set2; short names) | cana, episcopus, Mixed, quaesita |
