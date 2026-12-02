@@ -9,7 +9,8 @@
 #   set4.hzar.csv          Stacks `populations --hzar` output for set4 (57 individuals, 49 transect
 #                          points, 3,450 SNPs; see 01_SNP_calling/ddRADseq_processing.md, section 6.4)
 #   transect_thraupis.csv  one row per individual; columns used: pto_tra (transect point = Stacks
-#                          population) and dist_tra (km from the southern, Sayaca, end)
+#                          population) and dist_tra (km from the southern, Sayaca, end).
+#                          Made with distancias_transeto.R
 # Output:
 #   inputHzar_thraupis.csv HZAR input with the real distances        (section 1)
 #   Top_SNPs_0.9.csv       diagnostic SNPs                           (section 2)
@@ -19,7 +20,7 @@
 # Sections 1-2 only need to be run once. After that, load the packages and start from section 3.
 
 # Set working directory (edit to the folder with your input files)
-setwd("~/Google Drive/My Drive/code/Thraupis/Hzar/")
+setwd("./")
 
 # ── Install packages (only installs if missing; safe on a new computer) ──────
 if (!requireNamespace("dplyr", quietly = TRUE)) install.packages("dplyr")
