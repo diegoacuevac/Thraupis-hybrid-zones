@@ -10,12 +10,12 @@
 #                          points, 3,450 SNPs; see 01_SNP_calling/ddRADseq_processing.md, section 6.4)
 #   transect_thraupis.csv  one row per individual; columns used: pto_tra (transect point = Stacks
 #                          population) and dist_tra (km from the southern, Sayaca, end).
-#                          Made with distancias_transeto.R
+#                          Made with transect_distances.R
 # Output:
 #   inputHzar_thraupis.csv HZAR input with the real distances        (section 1)
 #   Top_SNPs_0.9.csv       diagnostic SNPs                           (section 2)
 #   Hzar_median.png        clines + median center and width          (section 5)
-#   hzar20261202.RData     full workspace (results: resultados_hzar) (section 5)
+#   hzar20261202.RData     full workspace (results: hzar_results) (section 5)
 #
 # Sections 1-2 only need to be run once. After that, load the packages and start from section 3.
 
@@ -137,7 +137,7 @@ model_grid <- expand.grid(scaling = c("none", "fixed", "free"),
                           tails   = c("none", "left", "right", "mirror", "both"),
                           stringsAsFactors = FALSE)
 
-resultados_hzar <- data.frame()  # one row per locus: best model, center, width and support limits
+hzar_results <- data.frame()  # one row per locus: best model, center, width and support limits
 data_groups     <- list()        # best-fit HZAR object of each locus (used for the plot)
 
 for (locus_id in best_loci) {
@@ -174,14 +174,14 @@ for (locus_id in best_loci) {
     cat("  Fitting:", mid, "... ")
     
     fit <- tryCatch({
-      modelo <- hzar.makeCline1DFreq(locus_obj, scaling = sc, tails = tl)
+      cline_model <- hzar.makeCline1DFreq(locus_obj, scaling = sc, tails = tl)
       # Constrain center to the sampled transect (+/- 1 km) and width to at most its length
-      modelo <- hzar.model.addBoxReq(modelo, min(dist_v) - 1, max(dist_v) + 1)
-      ajuste <- hzar.first.fitRequest.old.ML(model = modelo, obsData = locus_obj,
+      cline_model <- hzar.model.addBoxReq(cline_model, min(dist_v) - 1, max(dist_v) + 1)
+      fit_request <- hzar.first.fitRequest.old.ML(model = cline_model, obsData = locus_obj,
                                              verbose = FALSE)
-      ajuste$mcmcParam$chainLength <- 50000
-      ajuste$mcmcParam$burnin      <- 10000
-      hzar.doFit(ajuste)
+      fit_request$mcmcParam$chainLength <- 50000
+      fit_request$mcmcParam$burnin      <- 10000
+      hzar.doFit(fit_request)
     }, error = function(e) { cat("ERROR:", e$message, "\n"); NULL })
     
     if (is.null(fit)) next
@@ -205,7 +205,7 @@ for (locus_id in best_loci) {
   
   data_groups[[locus_id]] <- data_group
   
-  resultados_hzar <- rbind(resultados_hzar,
+  hzar_results <- rbind(hzar_results,
                            data.frame(locus      = locus_id,
                                       best_model = best_name,
                                       AIC        = model_results[[best_name]]$AIC,
@@ -227,18 +227,18 @@ plot(0, type = "n",
      main = paste("HZAR clines — Top", length(data_groups), "SNPs"))
 
 # Median across loci ("avg" = median)
-avg_center <- median(resultados_hzar$center)
-avg_width  <- median(resultados_hzar$width)
+avg_center <- median(hzar_results$center)
+avg_width  <- median(hzar_results$width)
 
 # Cyan band: median upper limit of width, centered on the median center
-rect(xleft   = (avg_center - median(resultados_hzar$width_hi) / 2),
-     xright  = (avg_center + median(resultados_hzar$width_hi) / 2),
+rect(xleft   = (avg_center - median(hzar_results$width_hi) / 2),
+     xright  = (avg_center + median(hzar_results$width_hi) / 2),
      ybottom = par("usr")[3], ytop = par("usr")[4],
      col = adjustcolor("cyan3", alpha.f = 0.2), border = NA)
 
 # Red band: median lower to median upper limit of center
-rect(xleft   = median(resultados_hzar$center_low),
-     xright  = median(resultados_hzar$center_hi),
+rect(xleft   = median(hzar_results$center_low),
+     xright  = median(hzar_results$center_hi),
      ybottom = par("usr")[3], ytop = par("usr")[4],
      col = adjustcolor("brown1", alpha.f = 0.2), border = NA)
 
@@ -252,5 +252,5 @@ abline(v = avg_center - avg_width / 2, col = "cyan3", lty = 2, lwd = 2)       # 
 abline(v = avg_center + avg_width / 2, col = "cyan3", lty = 2, lwd = 2)
 dev.off()
 
-# Save the whole workspace (resultados_hzar and data_groups included)
+# Save the whole workspace (hzar_results and data_groups included)
 save.image(file = "hzar20261202.RData")

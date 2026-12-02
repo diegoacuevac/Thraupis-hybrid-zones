@@ -2,7 +2,7 @@ setwd("./")   # folder with epis-saya.csv; outputs are written here
 getwd()
 list.files()
 
-##### Construcción transecto y puntos #####
+##### Build transect and points #####
 # Diego Cueva - 23 April 2026
 
 # setwd("path/to/your/directory")
@@ -12,40 +12,40 @@ list.files()
 install.packages("geosphere")
 library(geosphere)
 
-# To chose the starting point I type "Montevideo, Montevideo Department, Uruguay" in Google Earth and 
+# To choose the starting point I type "Montevideo, Montevideo Department, Uruguay" in Google Earth and 
 # round the coordinate to 2 decimals. For the final point I did the same but
-# choose "saravena, arauca, colombia"
+# chose "saravena, arauca, colombia"
 
-# Coordenadas en formato (lon, lat)
+# Coordinates in (lon, lat) format
 start <- c(-56.19, -34.91)  # Montevideo
 end   <- c(-71.87,  6.96)   # Saravena
 
-# Great Circle con 492 puntos (incluye punto inicial y final)
-puntos <- gcIntermediate(start, end, n = 490, addStartEnd = TRUE)
-# n = 492 puntos intermedios + inicio + fin = 492 puntos totales
-# 492 puntos dan uan distancia promedio de 10.01km entre puntos.
+# Great circle with 492 points (including start and end points)
+points <- gcIntermediate(start, end, n = 490, addStartEnd = TRUE)
+# n = 490 intermediate points + start + end = 492 points in total
+# 492 points give an average distance of 10.01 km between points.
 
-puntos <- as.data.frame(puntos)
+points <- as.data.frame(points)
 
-for (p in 1:nrow(puntos)) {
-  coord0 <- c(puntos$lon[1], puntos$lat[1])
-  coordC <- c(puntos$lon[p], puntos$lat[p])
-  puntos$dist_km[p] <- round(distVincentyEllipsoid(coord0, coordC) / 1000, 0)
+for (p in 1:nrow(points)) {
+  coord0 <- c(points$lon[1], points$lat[1])
+  coordC <- c(points$lon[p], points$lat[p])
+  points$dist_km[p] <- round(distVincentyEllipsoid(coord0, coordC) / 1000, 0)
 }
 
-head(puntos)
-# Construir data frame
+head(points)
+# Build data frame
 transect <- data.frame(
   pto     = 0:491,
-  lon     = puntos[, 1],
-  lat     = puntos[, 2],
-  dist_km = puntos[, 3]
+  lon     = points[, 1],
+  lat     = points[, 2],
+  dist_km = points[, 3]
 )
 
 head(transect)
 tail(transect)
 
-##### Mesure distance between points #####
+##### Measure distance between points #####
 
 # Example in meters:
 # IMPORTANT: Coordinates must be in the format (longitude, latitude) for geosphere functions
@@ -70,21 +70,21 @@ tail(thraupis)
 
 ##### Made with Claude - Start#####
 results <- lapply(1:nrow(thraupis), function(i) {
-  # Coordenadas del individuo i (lon, lat)
+  # Coordinates of individual i (lon, lat)
   coord_sp <- c(thraupis$lon[i], thraupis$lat[i])
-  # Matriz de coordenadas del transecto
+  # Matrix of transect coordinates
   coords_transect <- cbind(transect$lon, transect$lat)
-  # Distancias a todos los puntos del transecto (en metros)
+  # Distances to all transect points (in km)
   dists <- round(distVincentyEllipsoid(coord_sp, coords_transect) / 1000, 0)
-  # Índice del punto más cercano
+  # Index of the closest point
   idx_min <- which.min(dists)
-  # Retornar pto y dist_km del transecto
+  # Return pto (transect point number) and dist_km
   list(
     pto_tra  = transect$pto[idx_min],
     dist_tra = transect$dist_km[idx_min]
   )
 })
-# Agregar las columnas a thraupis
+# Add the columns to thraupis
 thraupis$pto_tra  <- sapply(results, `[[`, "pto_tra")
 thraupis$dist_tra <- sapply(results, `[[`, "dist_tra")
 ##### Made with Claude - end #####
