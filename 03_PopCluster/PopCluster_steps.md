@@ -21,24 +21,24 @@ Placeholders: `<USER>` cluster username, `<ALLOCATION>` HPC allocation, `<EMAIL>
 
 ## 1. Install PopCluster
 ```bash
-# Downloading popcluster
+# Download PopCluster
 # Go to https://www.zsl.org/about-zsl/resources/software/popcluster
-# Scroll down and fill the form to download the software.
-# Download the Linux version PopClusterLnx_15_07_2025.zip, and upload to the programs folder in the HPC.
+# Scroll down and fill in the form to download the software.
+# Download the Linux version (PopClusterLnx_15_07_2025.zip) and upload it to the programs folder on the cluster.
 scp PopClusterLnx_15_07_2025.zip <USER>@<HPC_HOST>:~/programs
-# log in to the cluster
+# Log in to the cluster
 cd ~/programs
 # Unzip
-unzip PopClusterLnx_15_07_2025.zip 
-# Make the popcluster file executable
+unzip PopClusterLnx_15_07_2025.zip
+# Make PopCluster executable
 chmod u+x PopCluster/Bin/PopClusterLnx
-# Test run, All Good!!
+# Test run with the example file
 PopCluster/Bin/PopClusterLnx INP:~/programs/PopCluster/Example/ant377NoScale.PcPjt
 ```
 ## 2. set1: *T. episcopus* + *T. sayaca*
 
 ### 2.1 Rename samples
-IMPORTANT: PopCluster only allows a maximum of 20 characters for the sample names, so the samples were renamed. `rename_set1.txt` (in this folder) has the old and new names:
+PopCluster allows sample names of up to 20 characters, so the samples were renamed. `rename_set1.txt` (in this folder) has the old and new names:
 ```text
 episcopus_COP356_nortevenezuela.sorted  epis_COP356
 episcopus_COP457_nortevenezuela.sorted  epis_COP457
@@ -125,8 +125,8 @@ conda activate genomics_env
 bcftools reheader -s rename_set1.txt -o set1.renamed.snps.vcf set1.snps.vcf
 ```
 ### 2.2 Convert VCF to PLINK `.ped`
-`--export ped 12` writes a `.ped`/`.map` pair with alleles coded 1/2, which is the input format used by PopCluster (`DataForm = 4`).
-``` bash
+`--export ped 12` writes a `.ped`/`.map` pair with alleles coded 1/2, the input format used by PopCluster (`DataForm = 4`).
+```bash
 #!/bin/bash
 #SBATCH -N 1
 #SBATCH -n 1
@@ -198,7 +198,7 @@ thraupis_set1         !String,  OutFile,       Output file name
 ```
 
 ### 2.4 Run PopCluster on the cluster
-``` bash
+```bash
 #!/bin/bash
 #SBATCH -N 1                                  # Number of nodes
 #SBATCH -n 1                                  # Number of tasks (PopCluster here runs on 1 core)
@@ -284,8 +284,8 @@ conda activate genomics_env
 bcftools reheader -s rename_set2.txt -o set2.renamed.snps.vcf set2.snps.vcf
 ```
 ### 3.2 Convert VCF to PLINK `.ped`
-`--export ped 12` writes a `.ped`/`.map` pair with alleles coded 1/2, which is the input format used by PopCluster (`DataForm = 4`).
-``` bash
+`--export ped 12` writes a `.ped`/`.map` pair with alleles coded 1/2, the input format used by PopCluster (`DataForm = 4`).
+```bash
 #!/bin/bash
 #SBATCH -N 1
 #SBATCH -n 1
@@ -357,7 +357,7 @@ thraupis_set2         !String,  OutFile,       Output file name
 ```
 
 ### 3.4 Run PopCluster on the cluster
-``` bash
+```bash
 #!/bin/bash
 #SBATCH -N 1                                  # Number of nodes
 #SBATCH -n 1                                  # Number of tasks (PopCluster here runs on 1 core)

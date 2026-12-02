@@ -1,6 +1,6 @@
 ##### DensiTree of SNAPP posterior #####
 ##### Diego Cueva #####
-##### 2026 11 28 #####
+##### 28 Nov 2026 #####
 # Input:  out.combined10k.trees - posterior trees from the SNAPP runs of SNAPP_set3.xml
 #         (BEAST 2), combined in LogCombiner with 10% burn-in removed from each run.
 # Output: thraupis_NoOutGroup.trees (outgroup removed), densitree_thraupis.png/.tif
@@ -27,7 +27,7 @@ freq <- sort(table(topo), decreasing = TRUE)
 pp   <- setNames(as.numeric(freq) / length(trees), names(freq))
 print(round(100 * pp, 1))                             # % of posterior per topology
 
-n_col      <- 3                                       # topologies with own colour
+n_col      <- 3                                       # topologies with their own colour
 top_ids    <- names(pp)[seq_len(n_col)]
 group_cols <- c("gray50",            # 1st (most frequent) topology
                 "lightgoldenrod1",   # 2nd topology

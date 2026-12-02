@@ -74,7 +74,8 @@ Run once per pool (change the pool name and barcode in the file names), then mer
 WORKDIR="/work/<USER>/thraupis_radseq"
 STACKS_BIN="$HOME/software/stacks-2.68/bin"
 
-# -c clean, -q quality filter, -r rescue barcodes; barcodes are inline (SphI/EcoRI double digest)
+# -c clean, -q quality filter, -r rescue barcodes; SphI/EcoRI double digest
+# --inline_index: barcode inline in the read, index in the FASTQ header
 $STACKS_BIN/process_radtags \
   -1 $WORKDIR/0raw-reeds/Thraupis_pool_1_TGACCA.R1.fastq.gz \
   -2 $WORKDIR/0raw-reeds/Thraupis_pool_1_TGACCA.R2.fastq.gz \
@@ -397,14 +398,14 @@ episcopus_LSUMZB89936_amazonas.sorted        3238    0                     74   
 episcopus_ICN39336_llanos.sorted             3238    0                     68      0.0210006
 sayaca_MZUSP101783_cerrado.sorted            3238    0                     66      0.020383
 episcopus_MPEGT17045_amazonas.sorted         3238    0                     58      0.0179123
-```
-```bash
+
 
 # SNP statistics
 conda activate genomics_env   # conda environment with bcftools
 bcftools --version            # bcftools 1.24
 bcftools stats set1.snps.vcf > stats_set1.txt
 cat stats_set1.txt
+
 # Summary (full report in stats_setN.txt; only the key lines are shown):
 SN      0       number of samples:      79
 SN      0       number of records:      3238
@@ -413,11 +414,13 @@ SN      0       number of multiallelic sites:   0
 # TSTV  [2]id   [3]ts   [4]tv   [5]ts/tv        [6]ts (1st ALT) [7]tv (1st ALT) [8]ts/tv (1st ALT)
 TSTV    0       2264    974     2.32    2264    974     2.32
 ```
+
 ### 6.2 Dataset 2 (set2): *T. episcopus* only
 
 Used for: PopCluster and TriangulaR (*cana* × *episcopus*).
 
 Only individuals with ≥0.95 ancestry assigned to *T. episcopus* in the set1 PopCluster analysis (K=2) were included. Same filters as set1.
+
 ```bash
 #!/bin/bash
 #SBATCH -A <ALLOCATION>
@@ -534,11 +537,13 @@ SN      0       number of multiallelic sites:   0
 # TSTV  [2]id   [3]ts   [4]tv   [5]ts/tv        [6]ts (1st ALT) [7]tv (1st ALT) [8]ts/tv (1st ALT)
 TSTV    0       2170    982     2.21    2170    982     2.21
 ```
+
 ### 6.3 Dataset 3 (set3): all *Thraupis* species + *Tangara chilensis* (outgroup)
 
 Used for: SNAPP species tree (see `05_Phylogeny_SNAPP/`).
 
-About two individuals per *Thraupis* species and *Tangara chilensis* as outgroup. Filters were relaxed relative to set1 because there are few individuals per population: ≥50% of samples per population (`-r 0.5`), minor allele count ≥3, observed heterozygosity ≤0.7, genotype depth ≥3, no HWE statistics.
+Two individuals per *Thraupis* species (*T. abbas* ×1, *T. episcopus* ×3) and *Tangara chilensis* as outgroup. Some filters were relaxed relative to set1 because there are few individuals per population: ≥50% of samples per population (`-r 0.5`), observed heterozygosity ≤0.7 and genotype depth ≥3. A minor allele count ≥3 was added, and HWE statistics were not computed. The other filters (`-p`, `-R`, minor allele frequency, one SNP per locus) are the same as in set1.
+
 ```bash
 #!/bin/bash
 #SBATCH -A <ALLOCATION>              # Allocation/Project Name
@@ -558,7 +563,7 @@ OUT="$WORKDIR/datasets/set3"
 
 cd $OUT
 
-# Run populations program with specified filters
+# Filter SNPs
 $STACKS_BIN/populations \
 -P $WORKDIR/4ref_map/stacks/ \
 -O $OUT \
@@ -618,11 +623,13 @@ SN      0       number of multiallelic sites:   0
 # TSTV  [2]id   [3]ts   [4]tv   [5]ts/tv        [6]ts (1st ALT) [7]tv (1st ALT) [8]ts/tv (1st ALT)
 TSTV    0       4059    1605    2.53    4059    1605    2.53
 ```
+
 ### 6.4 Dataset 4 (set4): cis-Andean *T. episcopus* and *T. sayaca*
 
 Used for: HZAR cline analyses (`--hzar` writes the HZAR input file).
 
 *T. sayaca* and cis-Andean *T. episcopus*. In `popmap_set4.txt` each population is a numbered sampling point along the transect. Same filters as set1.
+
 ```bash
 #!/bin/bash
 #SBATCH -A <ALLOCATION>

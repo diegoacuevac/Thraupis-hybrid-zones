@@ -58,7 +58,7 @@ Tab-separated files mapping each sample to a population, used by Stacks `populat
 | File | Used by | Description |
 |---|---|---|
 | `popmap_set1.txt` | Stacks, set1 | *T. episcopus* and *T. sayaca* |
-| `popmap_set2.txt` | Stacks, set2 | All *Thraupis* with ≥0.95 *T. episcopus* ancestry in the first PopCluster run (set1) |
+| `popmap_set2.txt` | Stacks, set2 | Individuals with ≥0.95 *T. episcopus* ancestry in the set1 PopCluster run (K = 2) |
 | `popmap_set3.txt` | Stacks, set3 | All *Thraupis* species (2 individuals per species, except *T. abbas* ×1 and *T. episcopus* ×3) + outgroup *Tangara chilensis*; one population per species |
 | `popmap_set4.txt` | Stacks, set4 | *T. sayaca* and cis-Andean *T. episcopus*; numbers are the population (sampling point) along the transect |
 | `popmap_set1_PCA.txt` | PCA (set1) | cana, episcopus, hybrid, Mixed, quaesita, sayaca |

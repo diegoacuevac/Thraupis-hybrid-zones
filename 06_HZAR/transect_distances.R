@@ -5,8 +5,7 @@ list.files()
 ##### Build the transect #####
 # Diego Cueva - 23 April 2026
 
-# Install package
-install.packages("geosphere")
+# install.packages("geosphere")   # run once
 library(geosphere)
 
 # Transect ends: Google Earth coordinates of Montevideo (Uruguay) and Saravena (Arauca,

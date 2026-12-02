@@ -23,10 +23,10 @@ library(ggrepel)   # only needed for the optional point labels
 
 ########## 1. T. episcopus x T. sayaca (set1) ##########
 
-data <- read.vcfR("set1.renamed.snps.vcf") # Read VCF file with the SNPs (short sample names)
-colnames(data@gt)                  # check sample names match the popmap
-popmap <- read.table("../popmaps/popmap_set1_TriangulaR.txt", header = FALSE) # Read popmap file
-colnames(popmap) <- c("id", "pop") # Set column names
+data <- read.vcfR("set1.renamed.snps.vcf") # SNPs (short sample names)
+colnames(data@gt)                  # check that sample names match the popmap
+popmap <- read.table("../popmaps/popmap_set1_TriangulaR.txt", header = FALSE) # Popmap
+colnames(popmap) <- c("id", "pop") # Column names
 
 # Keep SNPs with allele-frequency difference >= 0.9 between parental populations
 test.triangular <- alleleFreqDiff(vcfR = data,
@@ -42,28 +42,28 @@ hib.het <- hybridIndex(vcfR = test.triangular,
                        p2 = "sayaca")
 
 # Shapes and colours follow the alphabetical order of populations: episcopus, hybrid, sayaca
-formas <- c(16, 17, 15)
-colores <- c("#005b8e", "black", "#5ec5ff")
+point_shapes <- c(16, 17, 15)
+point_colors <- c("#005b8e", "black", "#5ec5ff")
 
 # Plot
 png("epis-saya_triangular.png", width = 1000, height = 1000, res = 100)
 triangle.plot(hib.het) +
-  #geom_text_repel(aes(label = id)) + #Add labels to points
+  #geom_text_repel(aes(label = id)) +  # add labels to points
   geom_point(aes(shape = pop, color = pop), size = 8) +
-  scale_shape_manual(values = formas) +
-  scale_color_manual(values = colores) +
+  scale_shape_manual(values = point_shapes) +
+  scale_color_manual(values = point_colors) +
   theme(legend.position = "none",
-        axis.title = element_text(size = 30, family = "Arial"), # Increases axis titles
-        axis.text = element_text(size = 30)                     # Increases axis numbers
+        axis.title = element_text(size = 30, family = "Arial"), # axis titles
+        axis.text = element_text(size = 30)                     # axis numbers
         )
 dev.off()
 
 ########## 2. T. e. cana (quaesita) x T. e. episcopus (set2) ##########
 
-data <- read.vcfR("set2.renamed.snps.vcf") # Read VCF file with the SNPs (short sample names)
+data <- read.vcfR("set2.renamed.snps.vcf") # SNPs (short sample names)
 
-popmap <- read.table("../popmaps/popmap_set2_TriangulaR.txt", header = FALSE) # Read popmap file
-colnames(popmap) <- c("id", "pop") # Set column names
+popmap <- read.table("../popmaps/popmap_set2_TriangulaR.txt", header = FALSE) # Popmap
+colnames(popmap) <- c("id", "pop") # Column names
 
 # Parental populations: quaesita (trans-Andean) and episcopus (cis-Andean)
 test.triangular <- alleleFreqDiff(vcfR = data,
@@ -77,19 +77,19 @@ hib.het <- hybridIndex(vcfR = test.triangular,
                        p1 = "quaesita",
                        p2 = "episcopus")
 
-# Shapes and colours follow the alphabetical order of the populations in popmap_set2_TriangulaR.txt (cana, episcopus, Mixed, quaesita)
-formas <- c(18, 16, 25, 8)
-colores <- c("#F0E442", "#005b8e", "black", "#D55E00")
+# Shapes and colours follow the alphabetical order of populations: cana, episcopus, Mixed, quaesita
+point_shapes <- c(18, 16, 25, 8)
+point_colors <- c("#F0E442", "#005b8e", "black", "#D55E00")
 
 # Plot
 png("cana-epis_triangular.png", width = 1000, height = 1000, res = 100)
 triangle.plot(hib.het) +
-  #geom_text_repel(aes(label = id)) + #Add labels to points
+  #geom_text_repel(aes(label = id)) +  # add labels to points
   geom_point(aes(shape = pop, color = pop), fill = "white", size = 8) +
-  scale_shape_manual(values = formas) +
-  scale_color_manual(values = colores) +
+  scale_shape_manual(values = point_shapes) +
+  scale_color_manual(values = point_colors) +
   theme(legend.position = "none",
-        axis.title = element_text(size = 30, family = "Arial"), # Increases axis titles
-        axis.text = element_text(size = 30)                     # Increases axis numbers
+        axis.title = element_text(size = 30, family = "Arial"), # axis titles
+        axis.text = element_text(size = 30)                     # axis numbers
   )
 dev.off()

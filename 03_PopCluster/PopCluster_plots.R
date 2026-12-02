@@ -1,6 +1,5 @@
 ########## PopCluster ancestry bar plots ##########
-# Companion to PopCluster_steps.md (cluster steps). Run this locally after
-# PopCluster has finished for set1 and set2.
+# Run locally after the cluster steps in PopCluster_steps.md (set1 and set2).
 # Input: PopCluster ancestry proportions (best replicate for each K), exported as CSV
 #        with one row per individual and one column per cluster.
 #   - set1 (set1.snps.vcf, T. episcopus + T. sayaca, 79 ind.): K = 2, 3, 4
@@ -117,7 +116,7 @@ ggsave(file.path(dir, "PopCluster_k4.png"), p, width = 17, height = 5, dpi = 100
 
 
 # ---- set2, K = 3 (T. episcopus only: quaesita / cana / episcopus) ----
-# The CSV comes from the PopCluster run on set2
+# CSV from the PopCluster run on set2
 df <- read.csv(file.path(dir, "PopCluster2026Nov_epis-saya.csv"),
                stringsAsFactors = FALSE)
 df <- df[, 1:4]
@@ -141,7 +140,7 @@ p <- ggplot(df_long, aes(individual, Proportion, fill = Cluster)) +
         #legend.text  = element_text(size = 30, color = "gray10", face = "italic"),
         legend.text = element_blank(),
         legend.key.size = unit(1, "cm"),
-        plot.margin  = margin(10, 10, 10, 15))+
+        plot.margin  = margin(10, 10, 10, 15)) +
   # group boundaries after individuals 11 and 15
   annotate("segment", x = 11.5, xend = 11.5, y = 0, yend = 1,
            linetype = "longdash", linewidth = 1, color = "black") +
