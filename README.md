@@ -20,8 +20,8 @@ Folders are numbered in the order the analyses were run.
                       SNAPP_set3.xml           BEAST 2 / SNAPP input
                       densiTree_set3.R         DensiTree plot of the SNAPP posterior (R)
 06_HZAR/              transect_distances.R     transect and distance (km) of each sample (R)
-                      transect_thraupis.csv    output of transect_distances.R; input of Hzar261202R.R
-                      Hzar261202R.R            cline fitting with HZAR (R)
+                      transect_thraupis.csv    output of transect_distances.R; input of Hzar261202.R
+                      Hzar261202.R             cline fitting with HZAR (R)
 popmaps/              population maps used by Stacks and the R scripts
 ```
 
@@ -33,8 +33,8 @@ popmaps/              population maps used by Stacks and the R scripts
 | 2. PCA | [`02_PCA/PCA_set1.R`](02_PCA/PCA_set1.R) | set1 |
 | 3. PopCluster (ancestry): cluster steps, then plots in R. K = 1–5 with 10 replicate runs per K; only the best run per K is plotted | [`03_PopCluster/PopCluster_steps.md`](03_PopCluster/PopCluster_steps.md), [`03_PopCluster/PopCluster_plots.R`](03_PopCluster/PopCluster_plots.R) | set1, set2 |
 | 4. TriangulaR (hybrid index vs. interclass heterozygosity) | [`04_TriangulaR/TriangulaR_set1_set2.R`](04_TriangulaR/TriangulaR_set1_set2.R) | set1, set2 |
-| 5. Phylogeny (SNAPP species tree) | [`05_Phylogeny_SNAPP/vcf2nexus_set3.sh`](05_Phylogeny_SNAPP/vcf2nexus_set3.sh), [`05_Phylogeny_SNAPP/SNAPP_set3.xml`](05_Phylogeny_SNAPP/SNAPP_set3.xml), [`05_Phylogeny_SNAPP/densiTree_set3.R`](05_Phylogeny_SNAPP/densiTree_set3.R) | set3 |
-| 6. HZAR clines: diagnostic SNPs (allele frequency ≥ 0.9 at one end of the transect and ≤ 0.1 at the other; 216 loci), 15 models per locus, best model by AIC | [`06_HZAR/transect_distances.R`](06_HZAR/transect_distances.R), [`06_HZAR/transect_thraupis.csv`](06_HZAR/transect_thraupis.csv), [`06_HZAR/Hzar261202R.R`](06_HZAR/Hzar261202R.R) | set4 |
+| 5. Phylogeny (SNAPP species tree): each individual is a separate tip; two runs of 75 million steps, 10% burn-in, 13,502 combined trees | [`05_Phylogeny_SNAPP/vcf2nexus_set3.sh`](05_Phylogeny_SNAPP/vcf2nexus_set3.sh), [`05_Phylogeny_SNAPP/SNAPP_set3.xml`](05_Phylogeny_SNAPP/SNAPP_set3.xml), [`05_Phylogeny_SNAPP/densiTree_set3.R`](05_Phylogeny_SNAPP/densiTree_set3.R) | set3 |
+| 6. HZAR clines: diagnostic SNPs (allele frequency ≥ 0.9 at one end of the transect and ≤ 0.1 at the other; 216 loci), 15 models per locus, best model by AIC | [`06_HZAR/transect_distances.R`](06_HZAR/transect_distances.R), [`06_HZAR/transect_thraupis.csv`](06_HZAR/transect_thraupis.csv), [`06_HZAR/Hzar261202.R`](06_HZAR/Hzar261202.R) | set4 |
 
 ## SNP datasets
 
@@ -77,7 +77,7 @@ Samples are named `species_catalognumber_region.sorted` (e.g. `episcopus_LSUMZ29
 
 ## Software
 
-Stacks 2.68, BWA, SAMtools 1.9, BCFtools 1.24, VCFtools 0.1.16, PLINK 2, PopCluster (Linux, 15/07/2025 release), vcf2phylip, BEAST 2 + SNAPP, R (vcfR, adegenet, ggplot2, tidyr, triangulaR, ggrepel, ape, geosphere, dplyr, hzar 0.2-5).
+Stacks 2.68, BWA, SAMtools 1.9, BCFtools 1.24, VCFtools 0.1.16, PLINK 2, PopCluster (Linux, 15/07/2025 release), vcf2phylip, BEAST 2.7.7 + SNAPP 1.6.1, R (vcfR, adegenet, ggplot2, tidyr, triangulaR, ggrepel, ape, geosphere, dplyr, hzar 0.2-5).
 
 ## License
 

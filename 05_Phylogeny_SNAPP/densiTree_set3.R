@@ -1,8 +1,9 @@
 ##### DensiTree of SNAPP posterior #####
 ##### Diego Cueva #####
 ##### 28 Nov 2026 #####
-# Input:  out.combined10k.trees - posterior trees from the SNAPP runs of SNAPP_set3.xml
-#         (BEAST 2), combined in LogCombiner with 10% burn-in removed from each run.
+# Input:  out.combined10k.trees - 13,502 posterior trees from two SNAPP runs of SNAPP_set3.xml
+#         (BEAST 2.7.7, SNAPP 1.6.1). Each run was cut at 75 million steps; 10% burn-in was
+#         removed and trees were resampled every 10,000 steps in LogCombiner (6,751 per run).
 # Output: thraupis_NoOutGroup.trees (outgroup removed), densitree_thraupis.png/.tif
 
 # Package (install once if needed: install.packages("ape"))
@@ -115,7 +116,7 @@ plot_densitree <- function(alpha = 0.03, lwd = 0.5, cex = 0.8) {
 }
 
 # 7. Export --------------------------------------------------------------------
-# Raster output: >13,000 overlaid trees would make a vector PDF very heavy.
+# Raster output: 13,502 overlaid trees would make a vector PDF very heavy.
 png("densitree_thraupis.png", width = 8, height = 5.5, units = "in", res = 600)
 plot_densitree(); dev.off()
 
