@@ -17,7 +17,7 @@ All four datasets come from the same Stacks catalog (section 5) and are filtered
 
 | Dataset | Samples | N samples | SNPs | Mean missing data ± SD (%) | Used for |
 |---|---|---|---|---|---|
-| `set1.snps.vcf` | *T. episcopus* and *T. sayaca* | 79 | 3,238 | 5.26 ± 2.83 | PCA, PopCluster, TriangulaR (*episcopus* × *sayaca*) |
+| `set1.snps.vcf` | *T. episcopus* and *T. sayaca* | 79 | 3,238 | 5.26 ± 2.83 | PCA, PopCluster, TriangulaR (*episcopus* × *sayaca*), FEEMS |
 | `set2.snps.vcf` | *T. episcopus* only (≥0.95 *T. episcopus* ancestry in the set1 PopCluster run, K = 2) | 48 | 3,152 | 5.53 ± 2.88 | PopCluster, TriangulaR (*cana* × *episcopus*) |
 | `set3.snps.vcf` | All *Thraupis* species (2 individuals per species, except *T. abbas* ×1 and *T. episcopus* ×3) + outgroup *Tangara chilensis* | 15 | 5,664 | 8.56 ± 4.40 | SNAPP |
 | `set4.snps.vcf` | *T. sayaca* and cis-Andean *T. episcopus*; populations are numbered sampling points along the transect | 57 | 3,450 | 6.66 ± 2.49 | HZAR |
@@ -264,7 +264,7 @@ mv populations.snps.vcf setN.snps.vcf   # N = 1, 2, 3 or 4
 
 ### 6.1 Dataset 1 (set1): *T. episcopus* and *T. sayaca*
 
-Used for: PCA, PopCluster, TriangulaR (*episcopus* × *sayaca*).
+Used for: PCA, PopCluster, TriangulaR (*episcopus* × *sayaca*), FEEMS.
 
 Filters: SNP present in ≥3 populations (`-p`), ≥75% of samples per population (`-r`) and overall (`-R`), minor allele frequency ≥0.05, observed heterozygosity ≤0.6, genotype depth ≥5, Hardy-Weinberg statistics computed (`--hwe`), and one SNP per locus (`--write-single-snp`) to limit linkage. Output in VCF format.
 
