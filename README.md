@@ -37,7 +37,7 @@ popmaps/              population maps used by Stacks and the R scripts
 |---|---|---|
 | 1. Demultiplexing, alignment to the *Diglossa brunneiventris* genome, Stacks SNP calling, SNP filtering | [`01_SNP_calling/ddRADseq_processing.md`](01_SNP_calling/ddRADseq_processing.md) | produces set1–set4 |
 | 2. PCA | [`02_PCA/PCA_set1.R`](02_PCA/PCA_set1.R) | set1 |
-| 3. PopCluster (ancestry): cluster steps, then plots in R. K = 1–5 with 10 replicate runs per K; only the best run per K is plotted | [`03_PopCluster/PopCluster_steps.md`](03_PopCluster/PopCluster_steps.md), [`03_PopCluster/PopCluster_plots.R`](03_PopCluster/PopCluster_plots.R) | set1, set2 |
+| 3. PopCluster (ancestry): cluster steps, then plots in R. K = 1–5 with 10 (set1) or 20 (set2) replicate runs per K; best K by DLK2 (3 for set1, 2 for set2); only the best run per K is plotted | [`03_PopCluster/PopCluster_steps.md`](03_PopCluster/PopCluster_steps.md), [`03_PopCluster/PopCluster_plots.R`](03_PopCluster/PopCluster_plots.R) | set1, set2 |
 | 4. TriangulaR (hybrid index vs. interclass heterozygosity) | [`04_TriangulaR/TriangulaR_set1_set2.R`](04_TriangulaR/TriangulaR_set1_set2.R) | set1, set2 |
 | 5. Phylogeny (SNAPP species tree): each individual is a separate tip; two runs of 75 million steps, 10% burn-in, 13,502 combined trees | [`05_Phylogeny_SNAPP/vcf2nexus_set3.sh`](05_Phylogeny_SNAPP/vcf2nexus_set3.sh), [`05_Phylogeny_SNAPP/SNAPP_set3.xml`](05_Phylogeny_SNAPP/SNAPP_set3.xml), [`05_Phylogeny_SNAPP/chilensis-thraupis1/`](05_Phylogeny_SNAPP/chilensis-thraupis1/), [`05_Phylogeny_SNAPP/chilensis-thraupis2/`](05_Phylogeny_SNAPP/chilensis-thraupis2/), [`05_Phylogeny_SNAPP/densiTree_set3.R`](05_Phylogeny_SNAPP/densiTree_set3.R) | set3 |
 | 6. FEEMS (effective migration surface): 100 grid, λ = 0.2336 selected by cross-validation | [`06_FEEMS/feems260618.md`](06_FEEMS/feems260618.md), [`06_FEEMS/feems100_20261130/`](06_FEEMS/feems100_20261130/), [`06_FEEMS/plot_feems.R`](06_FEEMS/plot_feems.R) | set1 |
@@ -69,7 +69,7 @@ Tab-separated files mapping each sample to a population, used by Stacks `populat
 | `popmap_set3.txt` | Stacks, set3 | All *Thraupis* species (2 individuals per species, except *T. abbas* ×1 and *T. episcopus* ×3) + outgroup *Tangara chilensis*; one population per species |
 | `popmap_set4.txt` | Stacks, set4 | *T. sayaca* and cis-Andean *T. episcopus*; numbers are the population (sampling point) along the transect |
 | `popmap_set1_PCA.txt` | PCA (set1) | cana, episcopus, hybrid, Mixed, quaesita, sayaca |
-| `popmap_set1_TriangulaR.txt` | TriangulaR (set1, 64 cis-Andean ind.; short names) | episcopus, hybrid, sayaca |
+| `popmap_set1_TriangulaR.txt` | TriangulaR (set1, 79 ind.; short names) | episcopus, hybrid, sayaca |
 | `popmap_set2_TriangulaR.txt` | TriangulaR (set2; short names) | cana, episcopus, Mixed, quaesita |
 
 ## Sample names

@@ -169,7 +169,7 @@ epis_ICN39247
 epis_ICN39336
 ```
 ### 2.3 PopCluster parameter file (`.PcPjt`)
-Parameter file of the final run (`popcluster_set1.PcPjt`): no scaling, admixture model, K = 1–5, 10 replicates per K. Exploratory runs also combined Scaling 0/1 with the Admixture/Hybridization models.
+Parameter file of the final run (`popcluster_set1.PcPjt`): weak scaling, hybridization model, K = 1–5, 10 replicates per K. Exploratory runs also combined Scaling 0/1 with the Admixture/Hybridization models.
 ```PcPjt
 79          !Integer, NumIndiv,      #Individuals
 3238           !Integer, NumLoci,       #Loci
@@ -178,7 +178,7 @@ Parameter file of the final run (`popcluster_set1.PcPjt`): no scaling, admixture
 777          !Integer, ISeed,         Seed of random number
 thraupis_set1.ped     !String,  DataName,      Genotype file name
 thraupis_set1         !String,  OutFile,       Output file name
-0            !Integer, Scaling,       0/1/2/3/4=No/Weak/Medium/Strong/VeryStrong scaling
+1            !Integer, Scaling,       0/1/2/3/4=No/Weak/Medium/Strong/VeryStrong scaling
 1            !Integer, K_Low,         Minimum K value
 5           !Integer, K_High,        Maximum K value
 10            !Integer, NumRun,        #Replicate runs per K value
@@ -186,7 +186,7 @@ thraupis_set1         !String,  OutFile,       Output file name
 0            !Boolean, OutAlleleFre,  Whether to output allele frequency or not (1/0=Y/N)
 0            !Boolean, PopDataQ,      Whether PopData available or not (1/0=Y/N)
 0            !Boolean, PopFlagQ,      Whether PopFlag available or not (1/0=Y/N)
-2            !Integer, Model,         1/2/3/4=Mixture/Admixture/Hybridization/Migration model
+3            !Integer, Model,         1/2/3/4=Mixture/Admixture/Hybridization/Migration model
 0            !Boolean, LocusFst,      Whether to estimate locus F-statistics or not (1/0=Y/N)
 1            !Boolean, UseKMeans,     Whether to use K-Means clustering method or not (1/0=Y/N)
 0            !Boolean, IndivLocQ,     Whether IndivLoc data available or not (1/0=Y/N)
@@ -219,6 +219,16 @@ cd /work/<USER>/thraupis_radseq/datasets/set1/popcluster
 
 date
 ```
+Results (`thraupis_set1.K`, file paths removed). Best K by DLK2 = 3; by FST/FIS = 1. All 10 replicates of each K reached the same log-likelihood.
+
+| K | Best run | LogL mean | DLK1 | DLK2 | FST/FIS |
+|---|---|---|---|---|---|
+| 1 | R_1 | -67903.27 | - | - | 0.721 |
+| 2 | R_1 | -57187.73 | 0.171 | 1.602 | 0.322 |
+| 3 | R_1 | -56115.48 | 0.019 | 2.000 | 0.276 |
+| 4 | R_1 | -56268.37 | -0.003 | 0.757 | 0.325 |
+| 5 | R_1 | -56608.89 | -0.006 | - | 0.276 |
+
 ### 2.5 Ancestry bar plots (R)
 
 Made in R with `PopCluster_plots.R` (this folder), sections "set1, K = 2", "set1, K = 3" and "set1, K = 4". Input: PopCluster ancestry proportions of the best replicate for each K, exported as CSV (one row per individual, one column per cluster).
@@ -328,7 +338,7 @@ epis_ICN39247
 epis_LSUMZ42467
 ```
 ### 3.3 PopCluster parameter file (`.PcPjt`)
-Parameter file of the final run (`popcluster_set2.PcPjt`): no scaling, admixture model, K = 1–5, 10 replicates per K. Exploratory runs also combined Scaling 0/1 with the Admixture/Hybridization models.
+Parameter file of the final run (`popcluster_set2.PcPjt`): no scaling, admixture model, K = 1–5, 20 replicates per K. Exploratory runs also combined Scaling 0/1 with the Admixture/Hybridization models.
 ```PcPjt
 48          !Integer, NumIndiv,      #Individuals
 3152           !Integer, NumLoci,       #Loci
@@ -340,7 +350,7 @@ thraupis_set2         !String,  OutFile,       Output file name
 0            !Integer, Scaling,       0/1/2/3/4=No/Weak/Medium/Strong/VeryStrong scaling
 1            !Integer, K_Low,         Minimum K value
 5           !Integer, K_High,        Maximum K value
-10            !Integer, NumRun,        #Replicate runs per K value
+20            !Integer, NumRun,        #Replicate runs per K value
 0            !Integer, QFindMthd,     Search method (0/1=AssignPrb/Relatedness)
 0            !Boolean, OutAlleleFre,  Whether to output allele frequency or not (1/0=Y/N)
 0            !Boolean, PopDataQ,      Whether PopData available or not (1/0=Y/N)
@@ -378,6 +388,16 @@ cd /work/<USER>/thraupis_radseq/datasets/set2/popcluster
 
 date
 ```
+
+Results (`thraupis_set2.K`, file paths removed). Best K by DLK2 = 2; by FST/FIS = 1.
+
+| K | Best run | LogL mean | LogL max | DLK1 | DLK2 | FST/FIS |
+|---|---|---|---|---|---|---|
+| 1 | R_1 | -121570.26 | -121570.26 | - | - | 0.769 |
+| 2 | R_1 | -112763.49 | -112763.49 | 0.075 | 0.774 | 0.117 |
+| 3 | R_4 | -110917.29 | -109109.80 | 0.033 | 0.353 | 0.050 |
+| 4 | R_2 | -108332.45 | -107471.54 | 0.015 | 0.078 | 0.042 |
+| 5 | R_1 | -106243.75 | -106243.75 | 0.011 | - | 0.178 |
 
 ### 3.5 Ancestry bar plots (R)
 

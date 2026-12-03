@@ -1,6 +1,6 @@
 ########## TriangulaR: hybrid index vs. interclass heterozygosity ##########
 # Two hybrid zones:
-#   1. T. episcopus x T. sayaca      -> set1.renamed.snps.vcf + popmaps/popmap_set1_TriangulaR.txt (64 ind.)
+#   1. T. episcopus x T. sayaca      -> set1.renamed.snps.vcf + popmaps/popmap_set1_TriangulaR.txt (79 ind.)
 #   2. T. e. cana x T. e. episcopus  -> set2.renamed.snps.vcf + popmaps/popmap_set2_TriangulaR.txt (48 ind.)
 #      (trans-Andean cana/quaesita vs. cis-Andean episcopus)
 # The VCFs are the renamed ones made in the PopCluster step (03_PopCluster/PopCluster_steps.md,
